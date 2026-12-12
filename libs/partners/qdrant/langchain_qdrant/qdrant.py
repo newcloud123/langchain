@@ -1085,7 +1085,10 @@ class QdrantVectorStore(VectorStore):
                     "calling .from_texts or .add_texts."
                 )
                 raise ValueError(msg)
-            metadata = metadatas[i] if metadatas is not None and i < len(metadatas) else None
+            if metadatas is not None and i < len(metadatas):
+                metadata = metadatas[i]
+            else:
+                metadata = None
             payloads.append(
                 {
                     content_payload_key: text,
